@@ -1,0 +1,425 @@
+
+:root {
+  --pink-50:   #fff0f5;
+  --pink-100:  #ffd6e8;
+  --pink-200:  #ffb3d1;
+  --pink-300:  #ff8fb9;
+  --pink-400:  #f472a4;
+  --yellow-50: #fffde8;
+  --yellow-100:#fff5b0;
+  --yellow-200:#ffe87a;
+  --yellow-300:#ffd84d;
+  --white:     #ffffff;
+  --cream:     #fffbf5;
+  --text-dark: #4a3040;
+  --text-mid:  #7a5068;
+  --text-light:#b390a0;
+  --shadow-sm: 0 2px 12px rgba(244,114,164,.12);
+  --shadow-md: 0 8px 32px rgba(244,114,164,.18);
+  --shadow-lg: 0 20px 60px rgba(244,114,164,.22);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --transition:   .2s cubic-bezier(.4,0,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Body & Page ────────────────────────────── */
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-dark);
+  background: var(--pink-50);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  overflow-x: hidden;
+}
+
+/* ── Floating Petals Background ─────────────── */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  font-size: 2rem;
+  opacity: .25;
+  animation: floatPetal 14s ease-in-out infinite;
+}
+.petal-1 { top: 5%;  left: 8%;  animation-delay: 0s;   font-size: 2.4rem; }
+.petal-2 { top: 15%; right: 7%; animation-delay: 3s;   font-size: 1.8rem; }
+.petal-3 { bottom: 20%; left: 5%;  animation-delay: 6s; font-size: 2.8rem; }
+.petal-4 { bottom: 10%; right: 10%; animation-delay: 9s; font-size: 2rem; }
+.petal-5 { top: 50%; left: 50%; animation-delay: 4.5s; font-size: 1.5rem; }
+
+@keyframes floatPetal {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  33%      { transform: translateY(-18px) rotate(8deg); }
+  66%      { transform: translateY(10px) rotate(-6deg); }
+}
+
+/* ── Card ───────────────────────────────────── */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: cardIn .6s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(32px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Card Header ────────────────────────────── */
+.card-header {
+  background: linear-gradient(135deg, var(--pink-100) 0%, var(--yellow-100) 100%);
+  padding: 36px 40px 28px;
+  text-align: center;
+  position: relative;
+  border-bottom: 2px dashed var(--pink-200);
+}
+
+.logo {
+  font-size: 2.8rem;
+  line-height: 1;
+  margin-bottom: 10px;
+  animation: spin 6s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0); }
+  to   { transform: rotate(360deg); }
+}
+
+.card-header h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: -.5px;
+}
+
+.card-header p {
+  margin-top: 6px;
+  color: var(--text-mid);
+  font-size: .9rem;
+  font-weight: 300;
+}
+
+/* ── Form ───────────────────────────────────── */
+form {
+  padding: 32px 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Form Row ───────────────────────────────── */
+.form-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.form-group.small { flex: 0 0 100px; }
+.form-group.grow  { flex: 1 1 0; }
+
+/* ── Form Group ─────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: .78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-mid);
+}
+
+.req { color: var(--pink-400); }
+
+/* ── Inputs ─────────────────────────────────── */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--pink-100);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: .93rem;
+  color: var(--text-dark);
+  background: var(--cream);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input::placeholder { color: var(--text-light); }
+
+input:focus,
+select:focus {
+  border-color: var(--pink-300);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(255,143,185,.2);
+}
+
+/* Valid / Invalid */
+input.valid  {
+  border-color: #9dd4b4;
+  background: #f3fbf6;
+}
+input.invalid {
+  border-color: #f4a4a4;
+  background: #fff5f5;
+}
+
+/* ── Select Wrapper ─────────────────────────── */
+.select-wrapper {
+  position: relative;
+}
+.select-wrapper::after {
+  content: '▾';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pink-400);
+  pointer-events: none;
+  font-size: .8rem;
+}
+.select-wrapper select { padding-right: 30px; }
+
+/* ── Input with Icon ────────────────────────── */
+.input-icon-wrap {
+  position: relative;
+}
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  pointer-events: none;
+}
+.input-icon-wrap input {
+  padding-left: 38px;
+}
+
+/* Toggle password */
+.toggle-pw {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: .95rem;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background var(--transition);
+}
+.toggle-pw:hover { background: var(--pink-50); }
+
+/* ── Password Strength ──────────────────────── */
+.pw-strength {
+  height: 4px;
+  background: var(--pink-100);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.bar {
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  transition: width .35s ease, background .35s ease;
+}
+.pw-label {
+  font-size: .75rem;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ── Radio Buttons ──────────────────────────── */
+.radio-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.radio-label {
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.radio-label input[type="radio"] {
+  display: none;
+}
+
+.radio-btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 99px;
+  border: 1.5px solid var(--pink-200);
+  background: var(--cream);
+  font-size: .88rem;
+  font-weight: 400;
+  color: var(--text-mid);
+  transition: all var(--transition);
+  user-select: none;
+}
+
+.radio-label input[type="radio"]:checked + .radio-btn {
+  background: linear-gradient(135deg, var(--pink-200), var(--yellow-200));
+  border-color: var(--pink-300);
+  color: var(--text-dark);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.radio-btn:hover {
+  border-color: var(--pink-300);
+  background: var(--pink-50);
+}
+
+/* ── Error Messages ─────────────────────────── */
+.error {
+  display: none;
+  font-size: .76rem;
+  color: #d9534f;
+  font-weight: 500;
+  padding-left: 2px;
+  animation: shake .3s ease;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-4px); }
+  75%      { transform: translateX(4px); }
+}
+
+/* ── Submit Button ──────────────────────────── */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  margin-top: 6px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--pink-300) 0%, var(--yellow-300) 100%);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(244,114,164,.35);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--pink-400) 0%, var(--yellow-300) 100%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(244,114,164,.45);
+}
+.btn-submit:hover::before { opacity: 1; }
+
+.btn-text {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-submit:active { transform: translateY(0); }
+
+/* ── Sign-in Link ───────────────────────────── */
+.signin-link {
+  text-align: center;
+  font-size: .85rem;
+  color: var(--text-light);
+}
+.signin-link a {
+  color: var(--pink-400);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.signin-link a:hover { color: var(--pink-300); text-decoration: underline; }
+
+/* ── Success Message ────────────────────────── */
+.success-msg {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  text-align: center;
+  gap: 14px;
+  animation: cardIn .5s ease both;
+}
+
+.success-icon {
+  font-size: 4rem;
+  animation: bounce .6s ease;
+}
+@keyframes bounce {
+  0%   { transform: scale(.6); }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.success-msg h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--text-dark);
+}
+.success-msg p {
+  color: var(--text-mid);
+  margin-bottom: 8px;
+}
+.success-msg .btn-submit { max-width: 240px; }
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 540px) {
+  .card-header { padding: 28px 24px 22px; }
+  form          { padding: 24px 20px 28px; }
+  .form-row     { flex-direction: column; gap: 0; }
+  .form-group.small { flex: unset; }
+  .card-header h1 { font-size: 1.6rem; }
+}

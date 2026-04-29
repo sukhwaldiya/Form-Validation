@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — Blossom</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+
+      <div class="card-header">
+        <div class="logo">✿</div>
+        <h1>Create Account</h1>
+        <p>Fill in your details to get started</p>
+      </div>
+
+      <form id="registrationForm" novalidate>
+
+        <!-- Row 1: Prefix + First Name -->
+        <div class="form-row">
+          <div class="form-group small">
+            <label for="prefix">Prefix</label>
+            <div class="select-wrapper">
+              <select id="prefix" name="prefix">
+                <option value="">—</option>
+                <option value="Mr">Mr.</option>
+                <option value="Ms">Ms.</option>
+                <option value="Mrs">Mrs.</option>
+              </select>
+            </div>
+            <span class="error" id="prefixError"></span>
+          </div>
+
+          <div class="form-group grow">
+            <label for="firstName">First Name <span class="req">*</span></label>
+            <input type="text" id="firstName" name="firstName" placeholder="e.g. Priya" />
+            <span class="error" id="firstNameError"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group grow">
+            <label for="lastName">Last Name <span class="req">*</span></label>
+            <input type="text" id="lastName" name="lastName" placeholder="e.g. Sharma" />
+            <span class="error" id="lastNameError"></span>
+          </div>
+          <div class="form-group grow">
+            <label for="username">Username <span class="req">*</span></label>
+            <input type="text" id="username" name="username" placeholder="e.g. priya_s" />
+            <span class="error" id="usernameError"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group grow">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="dob" name="dob" />
+            <span class="error" id="dobError"></span>
+          </div>
+          <div class="form-group grow">
+            <label for="age">Age <span class="req">*</span></label>
+            <input type="number" id="age" name="age" placeholder="e.g. 24" min="1" max="120" />
+            <span class="error" id="ageError"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Gender <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="gender" value="Female" />
+              <span class="radio-btn">♀ Female</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="Male" />
+              <span class="radio-btn">♂ Male</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="Other" />
+              <span class="radio-btn">⚧ Other</span>
+            </label>
+          </div>
+          <span class="error" id="genderError"></span>
+        </div>
+        <div class="form-group">
+          <label for="contact">Contact No. <span class="req">*</span></label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">📞</span>
+            <input type="tel" id="contact" name="contact" placeholder="+91 98765 43210" />
+          </div>
+          <span class="error" id="contactError"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email ID <span class="req">*</span></label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" id="email" name="email" placeholder="you@example.com" />
+          </div>
+          <span class="error" id="emailError"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password <span class="req">*</span></label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" name="password" placeholder="Min 8 characters" />
+            <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">👁</button>
+          </div>
+          <div class="pw-strength" id="pwStrength">
+            <div class="bar" id="pwBar"></div>
+          </div>
+          <span class="pw-label" id="pwLabel"></span>
+          <span class="error" id="passwordError"></span>
+        </div>
+        <div class="form-group">
+          <label for="password"> Confirm Password <span class="req">*</span></label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" name="password" placeholder="Min 8 characters" />
+            <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">👁</button>
+          </div>
+          <div class="pw-strength" id="pwStrength">
+            <div class="bar" id="pwBar"></div>
+          </div>
+          <span class="pw-label" id="pwLabel"></span>
+          <span class="error" id="passwordError"></span>
+        </div>
+        <!-- Submit -->
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span class="btn-text">Create Account ✿</span>
+        </button>
+
+        <p class="signin-link">Already have an account? <a href="#">Sign in</a></p>
+
+      </form>
+
+      <!-- Success Message -->
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">🌸</div>
+        <h2>Welcome aboard!</h2>
+        <p>Your account has been created successfully.</p>
+        <button class="btn-submit" onclick="resetForm()">Register Another</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // ── Helpers ──────────────────────────────────────────────
+    const $ = id => document.getElementById(id);
+
+    function showError(id, msg) {
+      const el = $(id);
+      el.textContent = msg;
+      el.style.display = msg ? 'block' : 'none';
+    }
+
+    function clearErrors() {
+      document.querySelectorAll('.error').forEach(e => {
+        e.textContent = '';
+        e.style.display = 'none';
+      });
+      document.querySelectorAll('input, select').forEach(el => el.classList.remove('invalid', 'valid'));
+    }
+
+    function markField(inputId, valid) {
+      const el = $(inputId);
+      if (!el) return;
+      el.classList.toggle('valid', valid);
+      el.classList.toggle('invalid', !valid);
+    }
+
+    // ── Password strength ───────────────────────────────────
+    $('password').addEventListener('input', function () {
+      const val = this.value;
+      let score = 0;
+      if (val.length >= 8)              score++;
+      if (/[A-Z]/.test(val))            score++;
+      if (/[0-9]/.test(val))            score++;
+      if (/[^A-Za-z0-9]/.test(val))     score++;
+
+      const bar   = $('pwBar');
+      const label = $('pwLabel');
+      const levels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+      const colors = ['', '#f4a4a4', '#f9d77e', '#a8d8a8', '#78c1a4'];
+
+      bar.style.width  = (score / 4 * 100) + '%';
+      bar.style.background = colors[score] || 'transparent';
+      label.textContent = val.length ? levels[score] || '' : '';
+      label.style.color = colors[score] || '';
+    });
+
+    // ── Toggle password visibility ──────────────────────────
+    $('togglePw').addEventListener('click', function () {
+      const pw = $('password');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+      this.textContent = pw.type === 'password' ? '👁' : '🙈';
+    });
+
+    // ── Auto-calculate age from DOB ─────────────────────────
+    $('dob').addEventListener('change', function () {
+      if (!this.value) return;
+      const dob   = new Date(this.value);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      if (age >= 0 && age <= 120) $('age').value = age;
+    });
+
+    // ── Validation ─────────────────────────────────────────
+    function validate() {
+      clearErrors();
+      let ok = true;
+
+      // Prefix (optional but if exists, keep it)
+      // First Name
+      const fn = $('firstName').value.trim();
+      if (!fn) {
+        showError('firstNameError', 'First name is required.');
+        markField('firstName', false); ok = false;
+      } else if (!/^[A-Za-z\s]{2,}$/.test(fn)) {
+        showError('firstNameError', 'Only letters, min 2 characters.');
+        markField('firstName', false); ok = false;
+      } else markField('firstName', true);
+
+      // Last Name
+      const ln = $('lastName').value.trim();
+      if (!ln) {
+        showError('lastNameError', 'Last name is required.');
+        markField('lastName', false); ok = false;
+      } else if (!/^[A-Za-z\s]{2,}$/.test(ln)) {
+        showError('lastNameError', 'Only letters, min 2 characters.');
+        markField('lastName', false); ok = false;
+      } else markField('lastName', true);
+
+      // Username
+      const un = $('username').value.trim();
+      if (!un) {
+        showError('usernameError', 'Username is required.');
+        markField('username', false); ok = false;
+      } else if (!/^[A-Za-z0-9_]{3,20}$/.test(un)) {
+        showError('usernameError', '3–20 chars, letters/numbers/underscore.');
+        markField('username', false); ok = false;
+      } else markField('username', true);
+
+      // DOB
+      const dob = $('dob').value;
+      if (!dob) {
+        showError('dobError', 'Date of birth is required.');
+        markField('dob', false); ok = false;
+      } else {
+        const d = new Date(dob);
+        if (d >= new Date()) {
+          showError('dobError', 'Date must be in the past.');
+          markField('dob', false); ok = false;
+        } else markField('dob', true);
+      }
+
+      // Age
+      const age = parseInt($('age').value);
+      if (!$('age').value) {
+        showError('ageError', 'Age is required.');
+        markField('age', false); ok = false;
+      } else if (isNaN(age) || age < 1 || age > 120) {
+        showError('ageError', 'Enter a valid age (1–120).');
+        markField('age', false); ok = false;
+      } else markField('age', true);
+
+      // Gender
+      const gender = document.querySelector('input[name="gender"]:checked');
+      if (!gender) {
+        showError('genderError', 'Please select your gender.');
+        ok = false;
+      }
+
+      // Contact
+      const contact = $('contact').value.trim();
+      const phoneRe = /^[+]?[\d\s\-().]{7,15}$/;
+      if (!contact) {
+        showError('contactError', 'Contact number is required.');
+        markField('contact', false); ok = false;
+      } else if (!phoneRe.test(contact)) {
+        showError('contactError', 'Enter a valid phone number.');
+        markField('contact', false); ok = false;
+      } else markField('contact', true);
+
+      // Email
+      const email = $('email').value.trim();
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email) {
+        showError('emailError', 'Email is required.');
+        markField('email', false); ok = false;
+      } else if (!emailRe.test(email)) {
+        showError('emailError', 'Enter a valid email address.');
+        markField('email', false); ok = false;
+      } else markField('email', true);
+
+      // Password
+      const pw = $('password').value;
+      if (!pw) {
+        showError('passwordError', 'Password is required.');
+        markField('password', false); ok = false;
+      } else if (pw.length < 8) {
+        showError('passwordError', 'Minimum 8 characters.');
+        markField('password', false); ok = false;
+      } else if (!/[A-Z]/.test(pw)) {
+        showError('passwordError', 'Include at least one uppercase letter.');
+        markField('password', false); ok = false;
+      } else if (!/[0-9]/.test(pw)) {
+        showError('passwordError', 'Include at least one number.');
+        markField('password', false); ok = false;
+      } else markField('password', true);
+
+      return ok;
+    }
+
+    // ── Submit ─────────────────────────────────────────────
+    $('registrationForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (validate()) {
+        this.style.display = 'none';
+        $('successMsg').style.display = 'flex';
+      }
+    });
+
+    function resetForm() {
+      $('registrationForm').reset();
+      $('registrationForm').style.display = 'block';
+      $('successMsg').style.display = 'none';
+      clearErrors();
+      $('pwBar').style.width = '0';
+      $('pwLabel').textContent = '';
+    }
+
+    // ── Live inline validation on blur ─────────────────────
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('blur', () => {
+        // run full validate silently just to update field colours
+        validate();
+      });
+    });
+  </script>
+
+</body>
+</html>
