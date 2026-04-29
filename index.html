@@ -337,7 +337,6 @@
     // ── Live inline validation on blur ─────────────────────
     document.querySelectorAll('input').forEach(input => {
       input.addEventListener('blur', () => {
-        // run full validate silently just to update field colours
         validate();
       });
     });
